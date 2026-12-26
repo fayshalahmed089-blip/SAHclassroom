@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saimun Classroom | SSC Math, Physics & English Masterclasses</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (English) & Hind Siliguri (Bengali) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0d12',
+            charcoal: '#12151e',
+            gold: {
+              300: '#fce38a',
+              400: '#f5d061',
+              500: '#d4af37',
+              600: '#b59024',
+            },
+            bkash: '#e2136e',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            bengali: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            gold: '0 0 25px rgba(212, 175, 55, 0.22)',
+            'gold-lg': '0 0 40px rgba(245, 208, 97, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0d12;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Ambient Gold Glow Background */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(245, 208, 97, 0.10), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.08), transparent 45%);
+    }
+
+    /* Gold Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fce38a 0%, #f5d061 35%, #d4af37 70%, #b59024 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gold Metallic Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 55%, #b8911f 100%);
+      color: #0b0d12;
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(18, 21, 30, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 208, 97, 0.48);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 175, 55, 0.12);
+      transform: translateY(-4px);
+    }
+
+    /* Modal Backdrop Animation */
+    .modal-enter {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .modal-panel-enter {
+      animation: scaleUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleUp {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 208, 97, 0.6);
+    }
+
+    /* FAQ Accordion Transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.active .faq-content {
+      max-height: 260px;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-gold-500/15 bg-obsidian/85 backdrop-blur-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian shadow-gold group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-gold-gradient leading-none">
+            Saimun Classroom
+          </span>
+          <span class="block text-[11px] text-gray-400 font-medium tracking-wider uppercase mt-0.5">
+            SSC Masterclasses
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#courses" class="hover:text-gold-400 transition-colors">Courses</a>
+        <a href="#why-us" class="hover:text-gold-400 transition-colors">Why Us</a>
+        <a href="#instructor" class="hover:text-gold-400 transition-colors">Instructor</a>
+        <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Call Now CTA -->
+      <div class="flex items-center gap-3">
+        <a href="tel:01305910474" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-300 hover:bg-gold-500 hover:text-obsidian text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+          <i class="fa-solid fa-phone-volume text-xs"></i>
+          <span class="hidden sm:inline">Call Now:</span> 01305910474
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-gold-400 hover:bg-white/5" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gold-500/15 bg-charcoal/95 px-4 py-3 space-y-2 text-sm">
+      <a href="#courses" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gold-500/10 hover:text-gold-300">Courses (9)</a>
+      <a href="#why-us" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gold-500/10 hover:text-gold-300">Why Us</a>
+      <a href="#instructor" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gold-500/10 hover:text-gold-300">Instructor</a>
+      <a href="#faq" class="block py-2 px-3 rounded-lg text-gray-200 hover:bg-gold-500/10 hover:text-gold-300">FAQ</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative hero-glow pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- 50% Discount Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-400/40 bg-gold-500/10 text-gold-300 text-xs sm:text-sm font-semibold mb-6 shadow-gold">
+        <i class="fa-solid fa-bolt text-gold-400"></i>
+        <span>50% Flat Discount • Offer Price Only ৳200</span>
+        <span class="line-through text-gray-400 ml-1">৳400</span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+        <span class="text-gold-gradient">Saimun Classroom</span>
+      </h1>
+      <p class="mt-4 text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto font-bengali leading-relaxed">
+        SSC Math, Physics ও English-এর কঠিন অধ্যায়গুলো সহজভাবে শেষ করুন <span class="text-gold-300 font-semibold">1-Shot Masterclass</span>-এ। Basic to Pro কনসেপ্ট এবং বোর্ড CQ ও MCQ সম্পূর্ণ সমাধান!
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="#courses" class="btn-gold inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-gold">
+          <i class="fa-solid fa-play"></i>
+          Explore Courses
+        </a>
+        <button id="heroCouponBtn" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl border border-gold-500/40 bg-charcoal/80 text-gold-300 hover:bg-gold-500/15 hover:border-gold-400 font-semibold text-sm sm:text-base transition-all">
+          <i class="fa-solid fa-ticket"></i>
+          Use Coupon Code
+        </button>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-4xl mx-auto">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-gold-gradient">9</div>
+          <div class="text-xs sm:text-sm text-gray-400 mt-1">1-Shot Masterclasses</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-lg sm:text-2xl font-extrabold text-white mt-0.5">CQ &amp; MCQ</div>
+          <div class="text-xs sm:text-sm text-gray-400 mt-1">Full Board Practice</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-lg sm:text-2xl font-extrabold text-white mt-0.5">Basic to Pro</div>
+          <div class="text-xs sm:text-sm text-gray-400 mt-1">Zero to Hero Method</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-lg sm:text-2xl font-extrabold text-gold-300 mt-0.5">Lifetime</div>
+          <div class="text-xs sm:text-sm text-gray-400 mt-1">Class Access</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COURSES CATALOG SECTION ==================== -->
+  <main id="courses" class="flex-1 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Premium SSC Library</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1.5">
+            Available <span class="text-gold-gradient">Masterclasses</span>
+          </h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-xl">
+            Every course is now 50% OFF — grab any chapter for only <span class="text-gold-300 font-bold">৳200</span> (Regular ৳400).
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input
+            type="text"
+            id="courseSearch"
+            placeholder="Search chapter or subject..."
+            class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-charcoal border border-gold-500/20 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Subject Filter Tabs -->
+      <div id="filterTabs" class="flex flex-wrap items-center gap-2.5 mb-8">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-gold-500 text-obsidian shadow-gold">
+          All (9)
+        </button>
+        <button data-filter="SSC Math" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-charcoal border border-white/10 text-gray-300 hover:border-gold-400/50 hover:text-gold-300">
+          SSC Math (6)
+        </button>
+        <button data-filter="SSC Physics" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-charcoal border border-white/10 text-gray-300 hover:border-gold-400/50 hover:text-gold-300">
+          SSC Physics (2)
+        </button>
+        <button data-filter="SSC English" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-charcoal border border-white/10 text-gray-300 hover:border-gold-400/50 hover:text-gold-300">
+          SSC English (1)
+        </button>
+      </div>
+
+      <!-- Courses Grid (Populated via JS with all 9 exact images) -->
+      <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-16">
+        <div class="w-16 h-16 rounded-2xl bg-charcoal border border-gold-500/20 mx-auto flex items-center justify-center text-gold-400 mb-4">
+          <i class="fa-solid fa-book-open text-2xl"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">No courses found</h3>
+        <p class="text-sm text-gray-400 mt-1">Try searching with another chapter name or clear the filter.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== WHY SAIMUN CLASSROOM ==================== -->
+  <section id="why-us" class="py-16 sm:py-20 bg-charcoal/50 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Why Choose Us</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+          Why <span class="text-gold-gradient">Saimun Classroom?</span>
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-3">
+          Designed specifically for SSC students to build crystal-clear fundamentals and score A+ with confidence.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+            <i class="fa-solid fa-tv text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Smartboard Visual Classes</h3>
+          <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+            Clean diagrams, formulas, and step-by-step explanations that make tough chapters easy to remember.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+            <i class="fa-solid fa-file-circle-check text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Full CQ &amp; MCQ Practice</h3>
+          <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+            Complete board-standard creative questions (CQ) and shortcut MCQ techniques covered in every class.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+            <i class="fa-solid fa-layer-group text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Basic to Pro Building</h3>
+          <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+            Starts from zero foundation so even weak students can master every problem smoothly.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+            <i class="fa-solid fa-headset text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">24/7 Helpline Support</h3>
+          <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+            Need help with enrollment or class access? Call us anytime at <a href="tel:01305910474" class="text-gold-300 font-semibold hover:underline">01305910474</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INSTRUCTOR SECTION ==================== -->
+  <section id="instructor" class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 border border-gold-500/25">
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-gold shrink-0 bg-obsidian">
+          <img
+            src="1000195255.jpg"
+            alt="Saimun Al Hasan"
+            class="w-full h-full object-cover object-right-top"
+            onerror="this.src='https://placehold.co/300x300/12151e/f5d061?text=SAH'"
+          />
+        </div>
+        <div class="text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">
+            Course Instructor
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Saimun Al Hasan</h2>
+          <p class="text-gold-400 font-semibold text-sm sm:text-base mt-1">
+            SSC Math, Physics &amp; English Mentor
+          </p>
+          <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed font-bengali">
+            সহজ ভাষা, বাস্তব উদাহরণ ও বোর্ড পরীক্ষার কৌশল ব্যবহার করে হাজারো শিক্ষার্থীকে গণিত, পদার্থবিজ্ঞান ও ইংরেজিতে আত্মবিশ্বাসী করে তোলাই আমার লক্ষ্য। প্রতিটি 1-Shot ক্লাস সাজানো হয়েছে একদম Basic থেকে Pro লেভেল পর্যন্ত।
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <a href="#courses" class="btn-gold px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+              <i class="fa-solid fa-book-open"></i> View All Courses
+            </a>
+            <a href="tel:01305910474" class="px-5 py-2.5 rounded-xl border border-gold-500/30 text-gold-300 hover:bg-gold-500/10 text-sm font-semibold inline-flex items-center gap-2 transition-colors">
+              <i class="fa-solid fa-phone"></i> 01305910474
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION SECTION ==================== -->
+  <section id="faq" class="py-16 sm:py-20 bg-charcoal/40 border-t border-white/5">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Got Questions?</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+          Frequently Asked <span class="text-gold-gradient">Questions</span>
+        </h2>
+      </div>
+
+      <div class="space-y-3" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-bold text-white text-sm sm:text-base font-bengali">bKash-এ পেমেন্ট করার নিয়ম কী?</span>
+            <i class="fa-solid fa-chevron-down faq-icon text-gold-400 text-sm transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content px-6 text-sm text-gray-300 leading-relaxed font-bengali">
+            <div class="pb-4 border-t border-white/5 pt-3">
+              যেকোনো কোর্সের <strong>Enroll Now</strong> বাটনে ক্লিক করে আপনার নাম ও ফোন নম্বর দিন। এরপর আমাদের bKash নম্বর <strong class="text-gold-300">01837625328</strong>-এ <strong>৳200</strong> Send Money করুন এবং আপনার Sender Number ও TrxID বসিয়ে কনফার্ম করুন।
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-bold text-white text-sm sm:text-base font-bengali">কুপন কোড কীভাবে ব্যবহার করব?</span>
+            <i class="fa-solid fa-chevron-down faq-icon text-gold-400 text-sm transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content px-6 text-sm text-gray-300 leading-relaxed font-bengali">
+            <div class="pb-4 border-t border-white/5 pt-3">
+              Enroll করার সময় Checkout ফর্মে <strong>Coupon Code</strong> ঘরে আপনার কোডটি লিখে <strong>Apply</strong> বাটনে ক্লিক করুন। বৈধ কুপন কোড দিলে সাথে সাথেই ডিসকাউন্ট যুক্ত হয়ে যাবে!
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-bold text-white text-sm sm:text-base font-bengali">ক্লাস এক্সেস কীভাবে পাবো?</span>
+            <i class="fa-solid fa-chevron-down faq-icon text-gold-400 text-sm transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content px-6 text-sm text-gray-300 leading-relaxed font-bengali">
+            <div class="pb-4 border-t border-white/5 pt-3">
+              Enrollment কনফার্ম হওয়ার সাথে সাথেই একটি Order Receipt দেখতে পাবেন। যেকোনো সহায়তায় সরাসরি কল করুন <a href="tel:01305910474" class="text-gold-300 font-semibold hover:underline">01305910474</a> নম্বরে।
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gold-500/20 bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+        <div>
+          <div class="inline-flex items-center gap-2.5 justify-center md:justify-start">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="text-xl font-extrabold text-gold-gradient">Saimun Classroom</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-2">
+            Instructor: Saimun Al Hasan • SSC Math, Physics &amp; English
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-1.5">
+          <span class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Helpline / Contact Number</span>
+          <a href="tel:01305910474" class="text-2xl font-extrabold text-gold-300 hover:text-gold-400 transition-colors inline-flex items-center gap-2">
+            <i class="fa-solid fa-phone-volume text-lg"></i> 01305910474
+          </a>
+        </div>
+
+        <div class="flex flex-col items-center md:items-end gap-1.5">
+          <span class="text-xs uppercase tracking-wider text-gray-400 font-semibold">bKash Payment Number</span>
+          <span class="inline-flex items-center gap-2 text-lg font-bold text-white">
+            <span class="w-2.5 h-2.5 rounded-full bg-bkash"></span>
+            01837625328
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/5 text-center text-xs text-gray-500">
+        &copy; 2026 Saimun Classroom. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== COURSE DETAILS MODAL ==================== -->
+  <div id="detailsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm modal-enter">
+    <div class="modal-panel-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-charcoal border border-gold-500/30 shadow-2xl">
+      <!-- Close Button -->
+      <button id="closeDetailsBtn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white hover:text-gold-400 hover:border-gold-400 flex items-center justify-center transition-colors" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Thumbnail -->
+      <div class="relative aspect-video w-full bg-obsidian overflow-hidden">
+        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-lg">
+          50% OFF
+        </span>
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 sm:p-8">
+        <span id="detailSubject" class="inline-block px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-bold mb-3"></span>
+        <h3 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-white font-bengali leading-snug"></h3>
+        <p id="detailSubtitle" class="text-sm text-gray-300 mt-2 font-bengali"></p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-200">
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-white/5">
+            <i class="fa-solid fa-circle-check text-gold-400"></i>
+            <span>Basic to Pro Full Concept</span>
+          </div>
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-white/5">
+            <i class="fa-solid fa-circle-check text-gold-400"></i>
+            <span>Board CQ &amp; MCQ Solution</span>
+          </div>
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-white/5">
+            <i class="fa-solid fa-circle-check text-gold-400"></i>
+            <span>PDF Notes &amp; Formula Sheet</span>
+          </div>
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-white/5">
+            <i class="fa-solid fa-circle-check text-gold-400"></i>
+            <span>Lifetime Class Access</span>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-baseline gap-2.5">
+            <span class="text-gray-400 line-through text-base font-medium">৳400</span>
+            <span class="text-3xl font-extrabold text-gold-gradient">৳200</span>
+          </div>
+          <button id="detailEnrollBtn" class="btn-gold px-7 py-3 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2 shadow-gold">
+            <i class="fa-solid fa-bolt"></i> Enroll for ৳200
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ENROLLMENT / CHECKOUT MODAL ==================== -->
+  <div id="enrollModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm modal-enter">
+    <div class="modal-panel-enter relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-charcoal border border-gold-500/35 shadow-2xl p-6 sm:p-7">
+      <!-- Close Button -->
+      <button id="closeEnrollBtn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-gold-400 hover:border-gold-400 flex items-center justify-center transition-colors" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkoutFormView">
+        <div class="flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider mb-1">
+          <i class="fa-solid fa-lock"></i> Secure Enrollment
+        </div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white">Complete Your Enrollment</h3>
+
+        <!-- Selected Course Mini Card -->
+        <div class="mt-4 flex items-center gap-3.5 p-3 rounded-2xl bg-obsidian/80 border border-gold-500/20">
+          <img id="checkoutImg" src="" alt="" class="w-24 aspect-video rounded-lg object-cover shrink-0 border border-white/10" />
+          <div class="min-w-0">
+            <div id="checkoutSubject" class="text-[11px] font-bold text-gold-400 uppercase tracking-wide"></div>
+            <div id="checkoutTitle" class="text-sm font-bold text-white font-bengali truncate"></div>
+            <div class="text-xs text-gray-400 mt-0.5">Instructor: Saimun Al Hasan</div>
+          </div>
+        </div>
+
+        <!-- Student Details -->
+        <form id="enrollmentForm" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1.5">Full Name *</label>
+              <input type="text" id="studentName" required placeholder="e.g. Tanvir Ahmed" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1.5">Phone Number *</label>
+              <input type="tel" id="studentPhone" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Email (Optional)</label>
+            <input type="email" id="studentEmail" placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="rounded-2xl bg-obsidian/90 border border-white/10 p-4 space-y-2 text-sm">
+            <div class="flex justify-between text-gray-400">
+              <span>Regular Price</span>
+              <span class="line-through">৳400</span>
+            </div>
+            <div class="flex justify-between text-emerald-400">
+              <span>50% Flat Offer Discount</span>
+              <span>-৳200</span>
+            </div>
+            <div id="couponDiscountRow" class="hidden flex justify-between text-emerald-400 font-semibold">
+              <span>Coupon Discount (<span id="appliedCouponName">AKHI54</span>)</span>
+              <span>-৳200</span>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex justify-between items-center font-bold text-base">
+              <span class="text-white">Total Payable</span>
+              <span id="totalPayable" class="text-gold-300 text-lg font-extrabold">৳200</span>
+            </div>
+          </div>
+
+          <!-- Coupon Code Field -->
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Have a Coupon Code?</label>
+            <div class="flex gap-2">
+              <input type="text" id="couponInput" placeholder="Enter coupon code" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white uppercase placeholder:normal-case placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+              <button type="button" id="applyCouponBtn" class="px-5 py-2.5 rounded-xl border border-gold-400/50 bg-gold-500/15 text-gold-300 hover:bg-gold-500 hover:text-obsidian text-sm font-bold transition-all shrink-0">
+                Apply
+              </button>
+            </div>
+            <!-- Coupon Feedback -->
+            <div id="couponSuccess" class="hidden mt-2 flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+              <i class="fa-solid fa-circle-check text-sm"></i>
+              <span>Coupon AKHI54 Applied — Full Free Unlocked!</span>
+            </div>
+            <div id="couponError" class="hidden mt-2 flex items-center gap-2 px-3 py-2 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs font-semibold">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span>Invalid coupon code. Please check and try again.</span>
+            </div>
+          </div>
+
+          <!-- bKash Payment Section (Hidden when AKHI54 makes it FREE) -->
+          <div id="bkashSection" class="rounded-2xl border border-bkash/40 bg-bkash/10 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-bkash text-white flex items-center justify-center text-xs font-black">bK</span>
+                <div>
+                  <div class="text-xs font-bold text-white uppercase tracking-wide">bKash Send Money / Payment</div>
+                  <div class="text-[11px] text-pink-200/80">Send exactly ৳200 to the number below</div>
+                </div>
+              </div>
+              <button type="button" id="copyBkashBtn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+                <i class="fa-regular fa-copy"></i>
+                <span id="copyBtnText">Copy Number</span>
+              </button>
+            </div>
+
+            <div class="px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-bkash/30 flex items-center justify-between">
+              <span class="text-xs text-gray-400">bKash Number:</span>
+              <span class="text-lg font-extrabold text-white tracking-wider">01837625328</span>
+            </div>
+
+            <p class="text-xs text-pink-100/90 leading-relaxed">
+              Send <strong>৳200</strong> to <strong>01837625328</strong>, then enter your bKash sender number &amp; Transaction ID (TrxID) below.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-200 mb-1">bKash Sender Number *</label>
+                <input type="tel" id="bkashSender" placeholder="01XXXXXXXXX" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-bkash" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-200 mb-1">Transaction ID (TrxID) *</label>
+                <input type="text" id="bkashTrx" placeholder="e.g. 9A7B6C5D4E" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-white uppercase placeholder:normal-case placeholder-gray-500 focus:outline-none focus:border-bkash" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Validation Error -->
+          <div id="formError" class="hidden px-3 py-2 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs font-semibold"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="submitEnrollBtn" class="btn-gold w-full py-3.5 rounded-xl font-extrabold text-sm sm:text-base shadow-gold flex items-center justify-center gap-2">
+            <i class="fa-solid fa-shield-check"></i>
+            <span id="submitBtnText">Confirm Enrollment (৳200)</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Receipt View -->
+      <div id="receiptView" class="hidden text-center py-4">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 mx-auto flex items-center justify-center text-3xl mb-4">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <span id="receiptBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+          Enrollment Confirmed
+        </span>
+        <h3 class="text-2xl font-extrabold text-white">Course Access Unlocked!</h3>
+        <p class="text-sm text-gray-300 mt-1.5 font-bengali">
+          অভিনন্দন! আপনার এনরোলমেন্ট সফলভাবে সম্পন্ন হয়েছে।
+        </p>
+
+        <div class="mt-6 text-left rounded-2xl bg-obsidian border border-gold-500/25 p-5 space-y-2.5 text-sm">
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-400">Order ID</span>
+            <span id="receiptOrderId" class="font-bold text-gold-300"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-400">Student Name</span>
+            <span id="receiptName" class="font-semibold text-white"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-400">Course</span>
+            <span id="receiptCourse" class="font-semibold text-white text-right font-bengali"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-400">Amount Paid</span>
+            <span id="receiptAmount" class="font-extrabold text-emerald-400"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-400">Payment Method</span>
+            <span id="receiptMethod" class="font-semibold text-gray-200"></span>
+          </div>
+        </div>
+
+        <p class="text-xs text-gray-400 mt-4">
+          Need instant support? Call our helpline at <a href="tel:01305910474" class="text-gold-300 font-semibold hover:underline">01305910474</a>.
+        </p>
+
+        <button id="doneReceiptBtn" class="btn-gold w-full mt-5 py-3 rounded-xl font-bold text-sm">
+          Back to Courses
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Complete list of 9 courses with exact uploaded filenames
+    const courses = [
+      {
+        id: 1,
+        image: '1000195256.jpg',
+        subject: 'SSC English',
+        subjectFull: 'SSC English 2nd Paper',
+        title: 'Changing Sentence (A to Z Masterclass)',
+        subtitle: 'বেসিক থেকে প্রো (Basic to Pro) • সহজ Rules & Board Practice • 1 Shot Class',
+        highlights: ['Basic to Pro', 'Board Practice', 'PDF Notes']
+      },
+      {
+        id: 2,
+        image: '1000195255.jpg',
+        subject: 'SSC Physics',
+        subjectFull: 'SSC Physics',
+        title: 'অধ্যায় ৮: আলোর প্রতিফলন (Reflection of Light)',
+        subtitle: 'Basic to Pro • Board CQ & MCQ • 1 Shot Masterclass',
+        highlights: ['Basic to Pro', 'CQ & MCQ', 'PDF Notes']
+      },
+      {
+        id: 3,
+        image: '1000195254.jpg',
+        subject: 'SSC Physics',
+        subjectFull: 'SSC Physics',
+        title: 'অধ্যায় ১১: চল তড়িৎ (Current Electricity)',
+        subtitle: 'One Shot Class • Board CQ & MCQ',
+        highlights: ['One Shot Class', 'CQ & MCQ', 'PDF Notes']
+      },
+      {
+        id: 4,
+        image: '1000195253.jpg',
+        subject: 'SSC Math',
+        subjectFull: 'SSC Math',
+        title: 'অধ্যায় ১৬: পরিমিতি (Mensuration)',
+        subtitle: '16.1–16.4 | CQ & MCQ Complete Solution',
+        highlights: ['16.1–16.4', 'CQ & MCQ', 'PDF Notes']
+      },
+      {
+        id: 5,
+        image: '1000195252.jpg',
+        subject: 'SSC Math',
+        subjectFull: 'SSC Math',
+        title: 'অধ্যায় ২: সেট ও ফাংশন (Sets & Functions)',
+        subtitle: '2.1 & 2.2 | CQ & MCQ Complete Solution',
+        highlights: ['2.1 & 2.2', 'CQ & MCQ', 'PDF Notes']
+      },
+      {
+        id: 6,
+        image: '1000195251.jpg',
+        subject: 'SSC Math',
+        subjectFull: 'SSC Math',
+        title: 'অধ্যায় ১৩: সসীম ধারা (Finite Series)',
+        subtitle: '13.1 & 13.2 | এক ক্লাসেই সম্পূর্ণ সমাধান',
+        highlights: ['13.1 & 13.2', 'CQ & MCQ', 'PDF Notes']
+      },
+      {
+        id: 7,
+        image: '1000195250.jpg',
+        subject: 'SSC Math',
+        subjectFull: 'SSC Math',
+        title: 'অধ্যায় ১৭: পরিসংখ্যান (Statistics)',
+        subtitle: 'গড়, মধ্যক, প্রচুরক | CQ & MCQ',
+        highlights: ['গড়, মধ্যক, প্রচুরক', 'CQ & MCQ', 'PDF Notes']
+      },
+      {
+        id: 8,
+        image: '1000195249.jpg',
+        subject: 'SSC Math',
+        subjectFull: 'SSC Math',
+        title: 'অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত (Trigonometric Ratios)',
+        subtitle: '9.1 & 9.2 | CQ & MCQ',
+        highlights: ['9.1 & 9.2', 'CQ & MCQ', 'PDF Notes']
+      },
+      {
+        id: 9,
+        image: '1000195248.jpg',
+        subject: 'SSC Math',
+        subjectFull: 'SSC Math',
+        title: 'অধ্যায় ১০: দূরত্ব ও উচ্চতা (Distance & Height)',
+        subtitle: 'অনুশীলনী ১০ | CQ & MCQ',
+        highlights: ['অনুশীলনী ১০', 'CQ & MCQ', 'PDF Notes']
+      }
+    ];
+
+    // State
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let selectedCourse = courses[0];
+    let isFreeCouponApplied = false;
+
+    // DOM Elements
+    const coursesGrid = document.getElementById('coursesGrid');
+    const emptyState = document.getElementById('emptyState');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('courseSearch');
+
+    const detailsModal = document.getElementById('detailsModal');
+    const enrollModal = document.getElementById('enrollModal');
+
+    // Render Course Cards
+    function renderCourses() {
+      const filtered = courses.filter(course => {
+        const matchesFilter = activeFilter === 'all' || course.subject === activeFilter;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          course.title.toLowerCase().includes(q) ||
+          course.subtitle.toLowerCase().includes(q) ||
+          course.subjectFull.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        coursesGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      coursesGrid.innerHTML = filtered.map(course => `
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+          <!-- 16:9 Thumbnail -->
+          <div class="relative aspect-video w-full overflow-hidden bg-obsidian">
+            <img
+              src="${course.image}"
+              alt="${course.title}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/640x360/12151e/f5d061?text=${encodeURIComponent(course.subjectFull)}'"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-red-600/95 text-white text-[11px] font-extrabold tracking-wide shadow-md">
+              50% OFF
+            </span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-md border border-gold-500/30 text-gold-300 text-[11px] font-semibold">
+              ${course.subjectFull}
+            </span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-base sm:text-lg font-bold text-white font-bengali leading-snug line-clamp-2 group-hover:text-gold-300 transition-colors">
+              ${course.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-400 font-bengali mt-1.5 line-clamp-2">
+              ${course.subtitle}
+            </p>
+
+            <!-- Highlights -->
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              ${course.highlights.map(h => `
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-gray-300 font-medium">
+                  ${h}
+                </span>
+              `).join('')}
+            </div>
+
+            <!-- Pricing & Actions -->
+            <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <div class="flex items-baseline gap-2">
+                <span class="text-xs sm:text-sm text-gray-500 line-through font-medium">৳400</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-gold-gradient">৳200</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="openDetailsModal(${course.id})"
+                  class="px-3 py-2 rounded-xl border border-white/15 text-gray-200 hover:border-gold-400/50 hover:text-gold-300 text-xs font-semibold transition-colors"
+                >
+                  Details
+                </button>
+                <button
+                  onclick="openEnrollModal(${course.id})"
+                  class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold shadow-gold"
+                >
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Tabs Click Handler
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-gold-500', 'text-obsidian', 'shadow-gold');
+          b.classList.add('bg-charcoal', 'border', 'border-white/10', 'text-gray-300');
+        });
+        btn.classList.add('active', 'bg-gold-500', 'text-obsidian', 'shadow-gold');
+        btn.classList.remove('bg-charcoal', 'border', 'border-white/10', 'text-gray-300');
+        activeFilter = btn.dataset.filter;
+        renderCourses();
+      });
+    });
+
+    // Search Input Handler
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value.trim();
+      renderCourses();
+    });
+
+    // Open Details Modal
+    window.openDetailsModal = function(courseId) {
+      const course = courses.find(c => c.id === courseId);
+      if (!course) return;
+      selectedCourse = course;
+
+      document.getElementById('detailImg').src = course.image;
+      document.getElementById('detailImg').alt = course.title;
+      document.getElementById('detailSubject').textContent = course.subjectFull;
+      document.getElementById('detailTitle').textContent = course.title;
+      document.getElementById('detailSubtitle').textContent = course.subtitle;
+
+      detailsModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeDetailsModal() {
+      detailsModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeDetailsBtn').addEventListener('click', closeDetailsModal);
+    document.getElementById('detailEnrollBtn').addEventListener('click', () => {
+      closeDetailsModal();
+      openEnrollModal(selectedCourse.id);
+    });
+
+    // Reset Coupon State
+    function resetCheckoutState() {
+      isFreeCouponApplied = false;
+      document.getElementById('couponInput').value = '';
+      document.getElementById('couponSuccess').classList.add('hidden');
+      document.getElementById('couponError').classList.add('hidden');
+      document.getElementById('couponDiscountRow').classList.add('hidden');
+      document.getElementById('bkashSection').classList.remove('hidden');
+      document.getElementById('totalPayable').textContent = '৳200';
+      document.getElementById('totalPayable').className = 'text-gold-300 text-lg font-extrabold';
+      document.getElementById('submitBtnText').textContent = 'Confirm Enrollment (৳200)';
+      document.getElementById('formError').classList.add('hidden');
+      document.getElementById('checkoutFormView').classList.remove('hidden');
+      document.getElementById('receiptView').classList.add('hidden');
+    }
+
+    // Open Enroll Modal
+    window.openEnrollModal = function(courseId, focusCoupon = false) {
+      const course = courses.find(c => c.id === courseId) || courses[0];
+      selectedCourse = course;
+      resetCheckoutState();
+
+      document.getElementById('checkoutImg').src = course.image;
+      document.getElementById('checkoutSubject').textContent = course.subjectFull;
+      document.getElementById('checkoutTitle').textContent = course.title;
+
+      enrollModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      if (focusCoupon) {
+        setTimeout(() => document.getElementById('couponInput').focus(), 200);
+      }
+    };
+
+    function closeEnrollModal() {
+      enrollModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeEnrollBtn').addEventListener('click', closeEnrollModal);
+    document.getElementById('doneReceiptBtn').addEventListener('click', closeEnrollModal);
+    document.getElementById('heroCouponBtn').addEventListener('click', () => openEnrollModal(1, true));
+
+    // Close Modals on Backdrop Click
+    [detailsModal, enrollModal].forEach(modal => {
+      modal.addEventListener('click', e => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // Apply Coupon Logic (AKHI54 => 100% FREE)
+    document.getElementById('applyCouponBtn').addEventListener('click', () => {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const successEl = document.getElementById('couponSuccess');
+      const errorEl = document.getElementById('couponError');
+      const discountRow = document.getElementById('couponDiscountRow');
+      const bkashSection = document.getElementById('bkashSection');
+      const totalPayable = document.getElementById('totalPayable');
+      const submitBtnText = document.getElementById('submitBtnText');
+
+      if (code === 'AKHI54') {
+        isFreeCouponApplied = true;
+        successEl.classList.remove('hidden');
+        errorEl.classList.add('hidden');
+        discountRow.classList.remove('hidden');
+        document.getElementById('appliedCouponName').textContent = 'AKHI54';
+        bkashSection.classList.add('hidden');
+        totalPayable.textContent = '৳0 (FREE)';
+        totalPayable.className = 'text-emerald-400 text-lg font-extrabold';
+        submitBtnText.textContent = 'Complete Free Enrollment';
+        document.getElementById('formError').classList.add('hidden');
+      } else {
+        isFreeCouponApplied = false;
+        successEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+        discountRow.classList.add('hidden');
+        bkashSection.classList.remove('hidden');
+        totalPayable.textContent = '৳200';
+        totalPayable.className = 'text-gold-300 text-lg font-extrabold';
+        submitBtnText.textContent = 'Confirm Enrollment (৳200)';
+      }
+    });
+
+    // One-Click Copy bKash Number (Using execCommand for iFrame compatibility)
+    document.getElementById('copyBkashBtn').addEventListener('click', () => {
+      const temp = document.createElement('input');
+      temp.value = '01837625328';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Fallback ignored
+      }
+      document.body.removeChild(temp);
+
+      const copyBtnText = document.getElementById('copyBtnText');
+      copyBtnText.textContent = 'Copied!';
+      setTimeout(() => {
+        copyBtnText.textContent = 'Copy Number';
+      }, 2000);
+    });
+
+    // Enrollment Form Submission
+    document.getElementById('enrollmentForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const phone = document.getElementById('studentPhone').value.trim();
+      const bkashSender = document.getElementById('bkashSender').value.trim();
+      const bkashTrx = document.getElementById('bkashTrx').value.trim().toUpperCase();
+      const formError = document.getElementById('formError');
+
+      if (!name || !phone) {
+        formError.textContent = 'Please enter your Full Name and Phone Number.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      if (!isFreeCouponApplied && (!bkashSender || !bkashTrx)) {
+        formError.textContent = 'Please enter your bKash Sender Number and Transaction ID (TrxID), or apply a valid coupon code.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+
+      // Populate Receipt View
+      const orderId = 'SC-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('receiptOrderId').textContent = orderId;
+      document.getElementById('receiptName').textContent = name;
+      document.getElementById('receiptCourse').textContent = selectedCourse.title;
+      document.getElementById('receiptAmount').textContent = isFreeCouponApplied ? '৳0 (FREE)' : '৳200';
+      document.getElementById('receiptMethod').textContent = isFreeCouponApplied
+        ? 'Coupon AKHI54 (100% Free)'
+        : `bKash (TrxID: ${bkashTrx})`;
+      document.getElementById('receiptBadge').textContent = isFreeCouponApplied
+        ? 'Free Access Unlocked'
+        : 'Payment Submitted';
+
+      document.getElementById('checkoutFormView').classList.add('hidden');
+      document.getElementById('receiptView').classList.remove('hidden');
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    // Initialize
+    renderCourses();
+  </script>
+</body>
+</html>
